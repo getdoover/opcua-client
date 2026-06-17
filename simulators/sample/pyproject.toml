@@ -1,0 +1,8 @@
+[project]
+name = "sample"
+version = "0.1.0"
+description = "OPC UA server simulator for the OPC UA Client app"
+requires-python = ">=3.11"
+dependencies = [
+    "asyncua>=1.1.6",
+]

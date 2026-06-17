@@ -1,0 +1,14 @@
+{
+    "opcua_uri": "opc.tcp://localhost:4840",
+    "poll_interval": 2.0,
+    "read_nodes": [
+        {"node_id": "ns=2;s=Temperature", "display_name": "Temperature", "units": "degC"},
+        {"node_id": "ns=2;s=Pressure", "display_name": "Pressure", "units": "bar"},
+        {"node_id": "ns=2;s=Counter", "display_name": "Counter", "data_type": "integer"},
+        {"node_id": "ns=2;s=PumpRunning", "display_name": "Pump Running"},
+        {"node_id": "ns=2;s=Status", "display_name": "Status"}
+    ],
+    "write_nodes": [
+        {"node_id": "ns=2;s=Setpoint", "display_name": "Setpoint", "data_type": "float", "units": "%"}
+    ]
+}

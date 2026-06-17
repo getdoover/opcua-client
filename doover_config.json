@@ -1,0 +1,252 @@
+{
+    "opcua_client": {
+        "name": "opcua_client",
+        "display_name": "OPC UA Client",
+        "type": "DEV",
+        "visibility": "PUB",
+        "allow_many": true,
+        "description": "Configurable OPC UA client - read and write OPC UA nodes from the Doover UI",
+        "long_description": "README.md",
+        "depends_on": [],
+        "organisation_id": null,
+        "image_name": "ghcr.io/getdoover/opcua-client:main",
+        "container_registry_profile_id": 93955828574386692,
+        "build_args": "--platform linux/amd64,linux/arm64",
+        "config_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "",
+            "title": "$default",
+            "type": "object",
+            "properties": {
+                "opcua_uri": {
+                    "title": "OPC UA Server Address",
+                    "x-name": "opcua_uri",
+                    "x-hidden": false,
+                    "type": "string",
+                    "x-required": true,
+                    "description": "OPC UA endpoint URL, e.g. opc.tcp://192.168.1.10:4840",
+                    "x-position": 0
+                },
+                "username": {
+                    "title": "Username",
+                    "x-name": "username",
+                    "x-hidden": false,
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "x-required": false,
+                    "description": "Optional username for OPC UA authentication. Leave blank for anonymous access.",
+                    "default": "",
+                    "x-position": 1
+                },
+                "password": {
+                    "title": "Password",
+                    "x-name": "password",
+                    "x-hidden": false,
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "x-required": false,
+                    "description": "Optional password for OPC UA authentication. Leave blank for anonymous access.",
+                    "default": "",
+                    "x-position": 2
+                },
+                "poll_interval": {
+                    "title": "Poll Interval (seconds)",
+                    "x-name": "poll_interval",
+                    "x-hidden": false,
+                    "type": [
+                        "number",
+                        "null"
+                    ],
+                    "x-required": false,
+                    "description": "How often to read the configured nodes from the server.",
+                    "default": 5.0,
+                    "x-position": 3
+                },
+                "read_nodes": {
+                    "title": "Read Nodes",
+                    "x-name": "read_nodes",
+                    "x-hidden": false,
+                    "type": "array",
+                    "x-required": true,
+                    "description": "Nodes to read from the server and display in the UI.",
+                    "x-position": 4,
+                    "items": {
+                        "title": "Read Node",
+                        "x-name": "read_node",
+                        "x-hidden": false,
+                        "type": "object",
+                        "x-required": true,
+                        "description": "A node to read and display.",
+                        "properties": {
+                            "node_id": {
+                                "title": "Node ID",
+                                "x-name": "node_id",
+                                "x-hidden": false,
+                                "type": "string",
+                                "x-required": true,
+                                "description": "OPC UA NodeId, e.g. \"ns=2;i=3\" or ns=3;s=\"DB\".\"Tag\"",
+                                "x-position": 1
+                            },
+                            "display_name": {
+                                "title": "Display Name",
+                                "x-name": "display_name",
+                                "x-hidden": false,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-required": false,
+                                "description": "Label shown in the Doover UI. Defaults to the Node ID if blank.",
+                                "default": "",
+                                "x-position": 2
+                            },
+                            "data_type": {
+                                "title": "Data Type",
+                                "x-name": "data_type",
+                                "x-hidden": false,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-required": false,
+                                "description": "How to interpret the value (auto, float, integer, boolean, string). 'auto' detects the type from the first reading.",
+                                "default": "auto",
+                                "x-position": 3
+                            },
+                            "units": {
+                                "title": "Units",
+                                "x-name": "units",
+                                "x-hidden": false,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-required": false,
+                                "description": "Optional unit label shown next to the value, e.g. degC, bar, %.",
+                                "default": "",
+                                "x-position": 4
+                            },
+                            "decimal_places": {
+                                "title": "Decimal Places",
+                                "x-name": "decimal_places",
+                                "x-hidden": false,
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ],
+                                "x-required": false,
+                                "description": "Number of decimal places to show for numeric values.",
+                                "default": 2,
+                                "x-position": 5
+                            }
+                        },
+                        "additionalElements": true,
+                        "required": [
+                            "node_id"
+                        ],
+                        "x-collapsible": true,
+                        "x-defaultCollapsed": false
+                    }
+                },
+                "write_nodes": {
+                    "title": "Write Nodes",
+                    "x-name": "write_nodes",
+                    "x-hidden": false,
+                    "type": "array",
+                    "x-required": true,
+                    "description": "Nodes the user can write to from the UI.",
+                    "x-position": 5,
+                    "items": {
+                        "title": "Write Node",
+                        "x-name": "write_node",
+                        "x-hidden": false,
+                        "type": "object",
+                        "x-required": true,
+                        "description": "A node the user can write to.",
+                        "properties": {
+                            "node_id": {
+                                "title": "Node ID",
+                                "x-name": "node_id",
+                                "x-hidden": false,
+                                "type": "string",
+                                "x-required": true,
+                                "description": "OPC UA NodeId to write to, e.g. \"ns=2;s=Setpoint\"",
+                                "x-position": 1
+                            },
+                            "display_name": {
+                                "title": "Display Name",
+                                "x-name": "display_name",
+                                "x-hidden": false,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-required": false,
+                                "description": "Label shown in the Doover UI. Defaults to the Node ID if blank.",
+                                "default": "",
+                                "x-position": 2
+                            },
+                            "data_type": {
+                                "title": "Data Type",
+                                "x-name": "data_type",
+                                "x-hidden": false,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-required": false,
+                                "description": "Type to coerce the entered value to before writing (float, integer, boolean, string).",
+                                "default": "float",
+                                "x-position": 3
+                            },
+                            "units": {
+                                "title": "Units",
+                                "x-name": "units",
+                                "x-hidden": false,
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "x-required": false,
+                                "description": "Optional unit label shown next to the control.",
+                                "default": "",
+                                "x-position": 4
+                            }
+                        },
+                        "additionalElements": true,
+                        "required": [
+                            "node_id"
+                        ],
+                        "x-collapsible": true,
+                        "x-defaultCollapsed": false
+                    }
+                }
+            },
+            "additionalElements": true,
+            "required": [
+                "opcua_uri",
+                "read_nodes",
+                "write_nodes"
+            ]
+        },
+        "id": 192887274030014474,
+        "key": null,
+        "owner_org_id": null,
+        "code_repo_id": null,
+        "repo_branch": "main",
+        "lambda_config": null,
+        "ui_schema": null,
+        "icon_url": null,
+        "banner_url": null,
+        "staging_config": {},
+        "build_widget_command": null,
+        "export_config_command": null,
+        "export_ui_command": null,
+        "run_command": null,
+        "lambda_arn": null
+    }
+}
