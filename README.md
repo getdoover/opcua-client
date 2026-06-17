@@ -80,6 +80,56 @@ loop, so transient network or PLC restarts recover automatically.
 4. Save. The configured values appear on the device dashboard and update every poll
    interval.
 
+## Generating the config with Claude (skill)
+
+This repo ships a [Claude Code](https://claude.com/claude-code) skill,
+**`opcua-config-builder`**, that turns a description of your OPC UA server into a
+ready-to-use config. It can browse a live server to discover NodeIds, auto-detect
+each node's data type, and validate your selections before producing the JSON.
+
+It lives in `.claude/skills/opcua-config-builder/`.
+
+### Installing the skill
+
+- **Working inside this repo:** nothing to do — Claude Code automatically loads
+  project skills from `.claude/skills/` when you open the repo.
+- **Using it from anywhere:** copy (or symlink) the skill into your personal skills
+  directory:
+
+  ```bash
+  cp -r .claude/skills/opcua-config-builder ~/.claude/skills/
+  ```
+
+The skill's helper scripts only need `asyncua`, which is fetched on demand via
+`uv run --with asyncua ...`, so no project virtualenv is required.
+
+### Using the skill
+
+Ask Claude something like *"generate an OPC UA client config"*, *"configure the
+opcua client for my server"*, or *"browse my opcua server"*. Claude will:
+
+1. Ask for your server endpoint, optional credentials and poll interval.
+2. Optionally **browse the live server** to list available nodes:
+
+   ```bash
+   uv run --with asyncua python .claude/skills/opcua-config-builder/scripts/opcua_browse.py \
+       --url opc.tcp://HOST:4840 [--username U --password P]
+   ```
+
+3. **Validate and build** the config (connecting to read each node, auto-detecting
+   types and filling display names from the server):
+
+   ```bash
+   uv run --with asyncua python .claude/skills/opcua-config-builder/scripts/build_config.py \
+       --spec spec.json [--write simulators/app_config.json] [--no-validate]
+   ```
+
+4. Hand you the final config JSON to paste into the app's configuration in the
+   Doover admin panel (or save to `simulators/app_config.json` for local testing).
+
+You can also run the scripts directly without Claude if you prefer — see the
+header comment in each script for the full options.
+
 ## Running locally
 
 A bundled simulator provides a real OPC UA server with a handful of changing,
@@ -112,6 +162,7 @@ src/opcua_client/
   nodes.py          Shared helpers for parsing nodes and coercing values
 simulators/         Local OPC UA server + docker-compose for testing
 tests/              Import / config / wiring tests
+.claude/skills/opcua-config-builder/   Claude skill: browse a server & generate config
 ```
 
 ## Troubleshooting
